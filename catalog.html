@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Archivos del Reino del Trébol | Catálogo de Grimorios</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header>
+    <nav class="navbar" aria-label="Navegación principal">
+      <a href="index.html" class="brand">♣ Reino del Trébol</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="about.html">Magos</a></li>
+        <li><a href="catalog.html" class="active">Grimorios</a></li>
+        <li><a href="contact.html">Reclutamiento</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section aria-labelledby="catalog-title">
+      <h1 id="catalog-title">Informacion de Grimorios</h1>
+      
+      <div id="xslt-output" aria-live="polite">
+        <p style="margin-top: 1.5rem; color: var(--accent-gold);">Invocando registros arcanos...</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Sede de los Caballeros Mágicos — Reino del Trébol. Todos los derechos reservados.</p>
+  </footer>
+
+  <script>
+    function buildCardsFromXml(xmlDoc, container) {
+      const registros = Array.from(xmlDoc.querySelectorAll('grimorios > registro'));
+
+      if (registros.length === 0) {
+        throw new Error('No se encontraron registros dentro de datos.xml.');
+      }
+
+      const grid = document.createElement('div');
+      grid.className = 'catalog-grid';
+
+      registros.forEach((reg) => {
+        const id = reg.getAttribute('id') || 'SIN-ID';
+        const nombre = reg.querySelector('nombre')?.textContent?.trim() || '';
+        const portador = reg.querySelector('portador')?.textContent?.trim() || '';
+        const orden = reg.querySelector('orden')?.textContent?.trim() || '';
+        const atributo = reg.getAttribute('atributo') || reg.querySelector('atributo')?.textContent?.trim() || '';
+        const treboles = reg.querySelector('treboles')?.textContent?.trim() || '';
+        const nivel = reg.querySelector('nivel')?.textContent?.trim() || '';
+        const imagen = reg.querySelector('imagen')?.textContent?.trim() || '';
+        const descripcion = reg.querySelector('descripcion')?.textContent?.trim() || '';
+
+        const article = document.createElement('article');
+        article.className = 'grimoire-card';
+
+        if (imagen) {
+          const imgEl = document.createElement('img');
+          imgEl.src = imagen;
+          imgEl.alt = nombre;
+          imgEl.className = 'card-img';
+          article.append(imgEl);
+        }
+
+        const header = document.createElement('div');
+        header.className = 'card-header';
+
+        const badgeId = document.createElement('span');
+        badgeId.className = 'badge-id';
+        badgeId.textContent = id;
+
+        const badgeClover = document.createElement('span');
+        badgeClover.className = 'badge-clover';
+        badgeClover.textContent = `${treboles} Hojas`;
+
+        header.append(badgeId, badgeClover);
+
+        const h3 = document.createElement('h3');
+        h3.textContent = nombre;
+
+        const pPortador = document.createElement('p');
+        pPortador.className = 'portador';
+        pPortador.innerHTML = '<strong>Portador:</strong> ';
+        pPortador.append(document.createTextNode(portador));
+
+        const pOrden = document.createElement('p');
+        pOrden.className = 'orden';
+        pOrden.innerHTML = '<strong>Orden:</strong> ';
+        pOrden.append(document.createTextNode(orden));
+
+        const pAtributo = document.createElement('p');
+        pAtributo.className = 'atributo';
+        pAtributo.innerHTML = '<strong>Atributo:</strong> ';
+        pAtributo.append(document.createTextNode(atributo));
+
+        const pDesc = document.createElement('p');
+        pDesc.className = 'descripcion';
+        pDesc.textContent = descripcion;
+
+        const footer = document.createElement('div');
+        footer.className = 'card-footer';
+
+        const spanNivel = document.createElement('span');
+        spanNivel.className = 'rango';
+        spanNivel.textContent = nivel;
+
+        footer.append(spanNivel);
+        article.append(header, h3, pPortador, pOrden, pAtributo, pDesc, footer);
+        grid.append(article);
+      });
+
+      container.innerHTML = '';
+      container.appendChild(grid);
+    }
+
+    async function renderGrimoireCatalog() {
+      const container = document.getElementById('xslt-output');
+      try {
+        const [xmlRes, xslRes] = await Promise.all([
+          fetch('data/datos.xml'),
+          fetch('data/catalogo.xsl')
+        ]);
+
+        if (!xmlRes.ok || !xslRes.ok) {
+          throw new Error('No se pudieron cargar data/datos.xml o data/catalogo.xsl.');
+        }
+
+        const xmlText = await xmlRes.text();
+        const xslText = await xslRes.text();
+
+        const parser = new DOMParser();
+        const xmlDoc = parser.parseFromString(xmlText, 'application/xml');
+
+        if (xmlDoc.querySelector('parsererror')) {
+          throw new Error('El archivo data/datos.xml tiene un error de sintaxis XML.');
+        }
+
+        if (typeof XSLTProcessor !== 'undefined') {
+          const xslDoc = parser.parseFromString(xslText, 'application/xml');
+          if (!xslDoc.querySelector('parsererror')) {
+            const xsltProcessor = new XSLTProcessor();
+            xsltProcessor.importStylesheet(xslDoc);
+            const resultDocument = xsltProcessor.transformToFragment(xmlDoc, document);
+            if (resultDocument && resultDocument.childNodes.length > 0) {
+              container.innerHTML = '';
+              container.appendChild(resultDocument);
+              return;
+            }
+          }
+        }
+
+        buildCardsFromXml(xmlDoc, container);
+      } catch (error) {
+        container.innerHTML = `<p role="alert" style="color: #f87171;">Error al procesar el catálogo: ${error.message}. Verifica que estés usando Live Server o GitHub Pages.</p>`;
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', renderGrimoireCatalog);
+  </script>
+</body>
+</html>

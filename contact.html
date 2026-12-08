@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Archivos del Reino del Trébol | Reclutamiento</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header>
+    <nav class="navbar" aria-label="Navegación principal">
+      <a href="index.html" class="brand">♣ Reino del Trébol</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="about.html">Magos</a></li>
+        <li><a href="catalog.html">Grimorios</a></li>
+        <li><a href="contact.html" class="active">Reclutamiento</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section aria-labelledby="contact-title">
+      <h1 id="contact-title" style="text-align: center; margin-bottom: 1.5rem;">Solicitud de Examen de Caballería</h1>
+      
+      <div class="form-container">
+        <form id="recruitment-form" novalidate>
+          <div class="form-group">
+            <label for="nombre">Nombre del Aspirante *</label>
+            <input type="text" id="nombre" name="nombre" required minlength="3" placeholder="Ej. Asta de Hage">
+          </div>
+
+          <div class="form-group">
+            <label for="correo">Correo de Comunicación Arcana *</label>
+            <input type="email" id="correo" name="correo" required placeholder="aspirante@reinotrebol.magic">
+          </div>
+
+          <div class="form-group">
+            <label for="orden">Orden de Preferencia *</label>
+            <select id="orden" name="orden" required>
+              <option value="">-- Selecciona un escuadrón --</option>
+              <option value="toros">Toros Negros</option>
+              <option value="amanecer">Amanecer Dorado</option>
+              <option value="leones">Leones Carmesí</option>
+              <option value="aguilas">Águilas Plateadas</option>
+              <option value="Orcas">Orcas Moradas</option>
+              <option value="Rosas">Rosas Azules</option>
+              <option value="Mantis">Mantis Religiosas</option>
+              <option value="Ciervos">Ciervos Celestes</option>
+              <option value="Pavos">Pavos Reales</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="mensaje">Descripción de Grimorio y Habilidades *</label>
+            <textarea id="mensaje" name="mensaje" rows="4" required minlength="15" placeholder="Detalla tu atributo mágico y número de hojas..."></textarea>
+          </div>
+
+          <button type="submit" class="btn" style="width: 100%;">Enviar Inscripción Oficial</button>
+          <div id="form-feedback" class="feedback-msg" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Sede de los Caballeros Mágicos — Reino del Trébol. Todos los derechos reservados.</p>
+  </footer>
+
+  <script>
+    const form = document.getElementById('recruitment-form');
+    const feedback = document.getElementById('form-feedback');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+
+      const nombre = document.getElementById('nombre').value.trim();
+      feedback.textContent = `¡Inscripción registrada con éxito, ${nombre}! Preséntate en el Coliseo Real con tu grimorio.`;
+      feedback.className = 'feedback-msg success';
+      form.reset();
+    });
+  </script>
+</body>
+</html>

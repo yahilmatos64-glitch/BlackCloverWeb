@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:element name="grimorios">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="registro" maxOccurs="unbounded" minOccurs="6">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="nombre" type="xs:string"/>
+              <xs:element name="portador" type="xs:string"/>
+              <xs:element name="orden" type="xs:string"/>
+              <xs:element name="atributo" type="xs:string"/>
+              <xs:element name="treboles" type="xs:positiveInteger"/>
+              <xs:element name="nivel" type="xs:string"/>
+              <xs:element name="descripcion" type="xs:string"/>
+              <xs:element name="imagen" type="xs:string" minOccurs="0"/>
+            </xs:sequence>
+            <xs:attribute name="id" type="xs:ID" use="required"/>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

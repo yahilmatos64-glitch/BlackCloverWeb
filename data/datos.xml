@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<grimorios xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xsi:noNamespaceSchemaLocation="esquema.xsd">
+  <registro id="GR-001">
+    
+    <nombre>Grimorio de Cinco Hojas (Antimagia)</nombre>
+    <portador>Asta</portador>
+    <orden>Toros Negros</orden>
+    <atributo>Antimagia / Espadas Demoníacas</atributo>
+    <treboles>5</treboles>
+    <nivel>Gran Caballero Magic</nivel>
+    <descripcion>Grimorio deteriorado que alberga un demonio y permite anular cualquier tipo de hechizo mediante espadas negras.</descripcion>
+    <imagen>img/astag.jpg</imagen>
+  </registro>
+  
+  <registro id="GR-002">
+    
+    <nombre>Grimorio de Cuatro Hojas (Viento)</nombre>
+    <portador>Yuno Grinberryall</portador>
+    <orden>Amanecer Dorado</orden>
+    <atributo>Magia de Viento / Espíritu Sylph</atributo>
+    <treboles>4</treboles>
+    <nivel>Vicecapitán</nivel>
+    <descripcion>Reliquia legendaria otorgada a elegidos con inmenso maná, vinculada al espíritu elemental del viento.</descripcion>
+    <imagen>img/yunog.jpg</imagen>
+  </registro>
+  <registro id="GR-003">
+    
+    <nombre>Grimorio Real de Agua</nombre>
+    <portador>Noelle Silva</portador>
+    <orden>Toros Negros</orden>
+    <atributo>Magia de Agua / Armadura Valquiria</atributo>
+    <treboles>3</treboles>
+    <nivel>Gran Caballero Mágico</nivel>
+    <descripcion>Contiene hechizos ofensivos y defensivos de altísima densidad mágica propios de la realeza del Reino del Trébol.</descripcion>
+    <imagen>img/noelleg.jpg</imagen>
+  </registro>
+  <registro id="GR-004">
+    <nombre>Grimorio de Oscuridad</nombre>
+    <portador>Yami Sukehiro</portador>
+    <orden>Toros Negros</orden>
+    <atributo>Magia de Oscuridad</atributo>
+    <treboles>3</treboles>
+    <nivel>Capitán de Orden</nivel>
+    <descripcion>Canaliza magia arcana lenta que se imbuye en una katana para ejecutar cortes dimensionales capaces de atraer la luz.</descripcion>
+    <imagen>img/yamig.jpg</imagen>
+  </registro>
+  <registro id="GR-005">
+    <nombre>Grimorio de Fuego Carmesí</nombre>
+    <portador>Mereoleona Vermillion</portador>
+    <orden>Leones Carmesí</orden>
+    <atributo>Magia de Fuego / Zona de Maná</atributo>
+    <treboles>3</treboles>
+    <nivel>Ex-Capitana</nivel>
+    <descripcion>Especializado en combate cuerpo a cuerpo extremo, dominando el maná natural del entorno para incinerar defensas.</descripcion>
+    <imagen>img/mereoleonag.jpg</imagen>
+  </registro>
+  <registro id="GR-006">
+    <nombre>Grimorio sin Cubierta (Tiempo)</nombre>
+    <portador>Julius Novachrono</portador>
+    <orden>Sede Real del Trébol</orden>
+    <atributo>Magia de Tiempo</atributo>
+    <treboles>10000</treboles>
+    <nivel>Rey Mago</nivel>
+    <descripcion>Grimorio sin encuadernación ni páginas finitas que permite acelerar, detener, retroceder y robar el tiempo de otros.</descripcion>
+    <imagen>img/juliusg.jpg</imagen>
+  </registro>
+</grimorios>
